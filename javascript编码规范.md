@@ -41,4 +41,44 @@
 
 `}`
 
+### 2、对象
+**2.1 使用对象字面量创建对象.**
+
+`// bad`
+
+`const item = new Object();`
+
+`// good`
+
+`const item = {};`
+
+**3.3使用对象方法的简写.**
+
+`// bad`
+
+`const atom = {`
+
+    `value: 1,`
+
+    `addValue: function (value) {`
+
+      `return atom.value + value;`
+
+    `},`
+
+`};`
+
+`// good`
+
+`const atom = {`
+
+    `value: 1,`
+
+    `addValue(value) {`
+
+      `return atom.value + value;`
+
+    `},`
+
+`};`
 
