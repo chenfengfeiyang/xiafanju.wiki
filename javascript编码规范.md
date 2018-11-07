@@ -71,7 +71,6 @@
 `// good`
 
 `const atom = {`
-
     `value: 1,`
 
     `addValue(value) {`
