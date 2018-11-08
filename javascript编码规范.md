@@ -218,4 +218,79 @@ const name = 'Capt. Janeway';
     `return x * y;`
 `});`
 
+6、变量
+6.1总是使用 const 或 let 来声明变量。
+`// bad`
+ `superPower =  new  SuperPower();`
+
+ `// good`
+ `const superPower =  new  SuperPower();`
+
+6.2使用 const 或 let声明每个变量
+` // bad`
+ `const items = getItems(),`
+`goSportsTeam =  true,`
+ `dragonball =  'z';`
+ `// good`
+ `const items = getItems();`
+ `const goSportsTeam =  true;`
+ `const dragonball =  'z';`
+
+6.3将所有的 const 和 let 分组
+`// bad`
+ `let i;`
+`const items = getItems();`
+`let dragonball;`
+ `const goSportsTeam =  true;`
+  `let len;`
+
+ `// good`
+`const goSportsTeam =  true;`
+ `const items = getItems();`
+ `let dragonball;`
+ `let i;`
+ `let length;`
+
+6.4变量不要链式赋值
+`// bad`
+`let a = b = c =  1;`
+`// good`
+`let a =  1;`
+`let b = a;`
+`let c = a;`
+
+7、运算符和比较
+7.1使用 === 和 !== 优先于 == 和 !=
+
+7.2诸如 if 语句之类的条件语句使用 ToBoolean 抽象方法来强制求值它们的表达式，并始终遵循以下简单规则：
+
+Objects 求值为 true
+Undefined 求值为 false
+Null 求值为 false
+Booleans 求值为 布尔值
+Numbers 如果是 +0、-0、或 NaN 求值为 false ， 否则为 true
+Strings 如果是空字符串 '' 求值为 false ， 否则为 true
+
+7.3对于布尔值使用简写，但对于字符串和数字使用显式比较。
+`1. // bad`
+`2.  if  (isValid ===  true)  {`
+`3.  // ...`
+`4.  }`
+
+`6.  // good`
+`7.  if  (isValid)  {`
+`8.  // ...`
+`9.  }`
+
+`11.  // bad`
+`12.  if  (name)  {`
+`13.  // ...`
+`14.  }`
+
+`16.  // good`
+`17.  if  (name !==  '')  {`
+`18.  // ...`
+`19.  }`
+
+
 
