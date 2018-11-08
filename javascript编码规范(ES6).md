@@ -571,188 +571,204 @@ if (baz) {
   console.log(foo);
 }
 ```
-11.5不要在圆括号内加空格
-`// bad`
-`function bar( foo ) {`
-  `return foo;`
-`}`
+**11.5不要在圆括号内加空格**
+```
+// bad
+function bar( foo ) {
+  return foo;
+}
 
-`// good`
-`function bar(foo) {`
-  `return foo;`
-`}`
+// good
+function bar(foo) {
+  return foo;
+}
 
-`// bad`
-`if ( foo ) {`
-  `console.log(foo);`
-`}`
+// bad
+if ( foo ) {
+  console.log(foo);
+}
 
-`// good`
-`if (foo) {`
-  `console.log(foo);`
-`}`
+// good
+if (foo) {
+  console.log(foo);
+}
+```
+**11.6不要在中括号内添加空格**
+```
+// bad
+const foo = [ 1, 2, 3 ];
+console.log(foo[ 0 ]);
 
-11.6不要在中括号内添加空格
-`// bad`
-`const foo = [ 1, 2, 3 ];`
-`console.log(foo[ 0 ]);`
+// good
+const foo = [1, 2, 3];
+console.log(foo[0]);
+```
+### 12、逗号
+**12.1行开头处不要使用逗号**
+```
+// bad
+const story = [
+    once
+  , upon
+  , aTime
+];
 
-`// good`
-`const foo = [1, 2, 3];`
-`console.log(foo[0]);`
+// good
+const story = [
+  once,
+  upon,
+  aTime,
+];
 
-12、逗号
-12.1行开头处不要使用逗号
-`// bad`
-`const story = [`
-    `once`
-  `, upon`
-  `, aTime`
-`];`
+// bad
+const hero = {
+    firstName: 'Ada'
+  , lastName: 'Lovelace'
+  , birthYear: 1815
+  , superPower: 'computers'
+};
 
-`// good`
-`const story = [`
-  `once,`
-  `upon,`
-  `aTime,`
-`];`
+// good
+const hero = {
+  firstName: 'Ada',
+  lastName: 'Lovelace',
+  birthYear: 1815,
+  superPower: 'computers',
+};
+```
+### 13、分号
+**13.1正确使用分号**
+```
+// bad 
+const luke = {}
+const leia = {}
+[luke, leia].forEach(jedi => jedi.father = 'vader')
 
-`// bad`
-`const hero = {`
-    `firstName: 'Ada'`
-  `, lastName: 'Lovelace'`
-  `, birthYear: 1815`
-  `, superPower: 'computers'`
-`};`
+// good
+const luke = {};
+const leia = {};
+[luke, leia].forEach((jedi) => {
+  jedi.father = 'vader';
+});
+```
+### 14、类型转换
+**14.1字符串转换**
+```
+// bad
+const totalScore = this.reviewScore + '';
 
-`// good`
-`const hero = {`
-  `firstName: 'Ada',`
-  `lastName: 'Lovelace',`
-  `birthYear: 1815,`
-  `superPower: 'computers',`
-`};`
+// good
+const totalScore = String(this.reviewScore);
+```
+**14.2数字: 使用 Number 进行转换，而 parseInt 则始终以基数解析字串**
+```
+const inputValue = '4';
 
-13、分号
-13.1正确使用分号
-`// bad `
-`const luke = {}`
-`const leia = {}`
-`[luke, leia].forEach(jedi => jedi.father = 'vader')`
-`// good`
-`const luke = {};`
-`const leia = {};`
-`[luke, leia].forEach((jedi) => {`
-  `jedi.father = 'vader';`
-`});`
+// bad
+const val = new Number(inputValue);
 
-14、类型转换
-14.1字符串转换
-`// bad`
-`const totalScore = this.reviewScore + '';`
-`// good`
-`const totalScore = String(this.reviewScore);`
+// bad
+const val = parseInt(inputValue);
 
-14.2数字: 使用 Number 进行转换，而 parseInt 则始终以基数解析字串
+// good
+const val = Number(inputValue);
 
-`const inputValue = '4';`
+// good
+const val = parseInt(inputValue, 10);
+```
+**14.3布尔值**
+```
+const age = 0;
 
-`// bad`
-`const val = new Number(inputValue);`
+// bad
+const hasAge = new Boolean(age);
 
-`// bad`
-`const val = parseInt(inputValue);`
+// good
+const hasAge = Boolean(age);
 
-`// good`
-`const val = Number(inputValue);`
+// best
+const hasAge = !!age;
+```
+**15、命名规则**
+**15.1避免使用单字母名称。使你的命名具有描述性**
+```
+// bad
+function q() {
+  // ...
+}
 
-`// good`
-`const val = parseInt(inputValue, 10);`
+// good
+function query() {
+  // ...
+}
+```
+**15.2当命名对象，函数和实例时使用驼峰式命名**
+```
+// bad
+const OBJEcttsssss = {};
+const this_is_my_object = {};
+function c() {}
 
-14.3布尔值
-`const age = 0;`
+// good
+const thisIsMyObject = {};
+function thisIsMyFunction() {}
+```
+**15.3当命名构造函数或类的时候使用 PascalCase 式命名，即单词首字母大写**
+```
+// bad
+function user(options) {
+  this.name = options.name;
+}
 
-`// bad`
-`const hasAge = new Boolean(age);`
+const bad = new user({
+  name: 'nope',
+});
 
-`// good`
-`const hasAge = Boolean(age);`
+// good
+class User {
+  constructor(options) {
+    this.name = options.name;
+  }
+}
 
-`// best`
-`const hasAge = !!age;`
+const good = new User({
+  name: 'yup',
+});
+```
+**15.4不要使用下划线开头或结尾**
+```
+// bad
+this.__firstName__ = 'Panda';
+this.firstName_ = 'Panda';
+this._firstName = 'Panda';
 
-15、命名规则
-15.1避免使用单字母名称。使你的命名具有描述性
-`// bad`
-`function q() {`
-  `// ...`
-`}`
+// good
+this.firstName = 'Panda';
+const firstNames = new WeakMap();
+firstNames.set(this, 'Panda');
+```
+**15.5HTML预留ID命名使用下划线命名**
 
-`// good`
-`function query() {`
-  `// ...`
-`}`
+对比CSS样式class 可用横杠命名与ID区分 this-class-name
+```
+const this_id_name = document.getElementById("this_id_name")
+```
 
-15.2当命名对象，函数和实例时使用驼峰式命名
-`// bad`
-`const OBJEcttsssss = {};`
-`const this_is_my_object = {};`
-`function c() {}`
+**15.6首字母缩写词应该总是全部大写**
+```
+// bad
+import SmsContainer from './containers/SmsContainer';
 
-`// good`
-`const thisIsMyObject = {};`
-`function thisIsMyFunction() {}`
+// bad
+const HttpRequests = [
+  // ...
+];
 
-15.3当命名构造函数或类的时候使用 PascalCase 式命名，即单词首字母大写
-`// bad`
-`function user(options) {`
-  `this.name = options.name;`
-`}`
+// good
+import SMSContainer from './containers/SMSContainer';
 
-`const bad = new user({`
-  `name: 'nope',`
-`});`
-
-`// good`
-`class User {`
-  `constructor(options) {`
-    `this.name = options.name;`
-  `}`
-`}`
-
-`const good = new User({`
-  `name: 'yup',`
-`});`
-
-15.4不要使用下划线开头或结尾
-`// bad`
-`this.__firstName__ = 'Panda';`
-`this.firstName_ = 'Panda';`
-`this._firstName = 'Panda';`
-
-`// good`
-`this.firstName = 'Panda';`
-`const firstNames = new WeakMap();`
-`firstNames.set(this, 'Panda');`
-
-15.5HTML预留ID命名使用下划线命名
-对比CSS样式class 可用横杠命名已进行区分 this-class-name
-`const this_id_name = document.getElementById("this_id_name")`
-
-15.6首字母缩写词应该总是全部大写
-`// bad`
-`import SmsContainer from './containers/SmsContainer';`
-
-`// bad`
-`const HttpRequests = [`
-  `// ...`
-`];`
-
-`// good`
-`import SMSContainer from './containers/SMSContainer';`
-
-`// good`
-`const HTTPRequests = [`
-  `// ...`
-`];`
-
+// good
+const HTTPRequests = [
+  // ...
+];
+```
