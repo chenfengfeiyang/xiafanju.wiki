@@ -1,4 +1,4 @@
-### 1、引用
+# 1.引用
 
 **1.1 对所有的引用使用const，避免使用var。**
 
@@ -751,7 +751,7 @@ firstNames.set(this, 'Panda');
 
 对比CSS样式class 可用横杠命名与ID区分 this-class-name
 ```
-const this_id_name = document.getElementById("this_id_name")
+const this_id_name = document.getElementById("this_id_name")；
 ```
 
 **15.6首字母缩写词应该总是全部大写**
