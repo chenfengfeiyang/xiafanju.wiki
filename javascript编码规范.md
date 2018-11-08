@@ -272,25 +272,203 @@ Numbers 如果是 +0、-0、或 NaN 求值为 false ， 否则为 true
 Strings 如果是空字符串 '' 求值为 false ， 否则为 true
 
 7.3对于布尔值使用简写，但对于字符串和数字使用显式比较。
-`1. // bad`
-`2.  if  (isValid ===  true)  {`
-`3.  // ...`
-`4.  }`
+` // bad`
+`  if  (isValid ===  true)  {`
+`  // ...`
+`  }`
 
-`6.  // good`
-`7.  if  (isValid)  {`
-`8.  // ...`
-`9.  }`
+`  // good`
+`  if  (isValid)  {`
+`  // ...`
+`  }`
 
-`11.  // bad`
-`12.  if  (name)  {`
-`13.  // ...`
-`14.  }`
+`  // bad`
+`  if  (name)  {`
+`  // ...`
+`  }`
 
-`16.  // good`
-`17.  if  (name !==  '')  {`
-`18.  // ...`
-`19.  }`
+`  // good`
+`  if  (name !==  '')  {`
+`  // ...`
+`  }`
 
+7.4 三元表达式不应该嵌套，写成单行表达式
+`// bad`
+ `const foo = maybe1 > maybe2`
+ `?  "bar"`
+ `: value1 > value2 ?  "baz"  :  null;`
+`//good`
+`const maybeNull = value1 > value2 ?  'baz'  :  null;`
+`const foo = maybe1 > maybe2 ?  'bar'  : maybeNull;`
 
+7.5避免不必要的三元表达式语句
+`// bad`
+`const foo = a ? a : b;`
+`const bar = c ?  true  :  false;`
+`const baz = c ?  false  :  true;`
 
+`// good`
+`const foo = a || b;`
+`const bar =  !!c;`
+`const baz =  !c;`
+
+8、代码块
+8.1使用大括号包裹所有的多行代码块
+`// bad`
+`if  (test)`
+`return  false;`
+`// good`
+`if  (test)  {`
+ `return  false;`
+`}`
+
+8.2如果通过 if 和 else 使用多行代码块，把 else 放在 if 代码块闭合括号的同一行
+`// bad`
+`if  (test)  {`
+`thing1();`
+`thing2();`
+`}`
+`else  {`
+`thing3();`
+`}`
+
+`// good`
+`if  (test)  {`
+`thing1();`
+`thing2();`
+`}  else  {`
+`thing3();`
+`}`
+
+8.3如果一个 if 块总是执行一个 return 语句，后面的 else 块是不必要的。在 else if 块中的 return，可以分成多个 if 块来 return
+`// bad`
+`function foo() {`
+  `if (x) {`
+    `return x;`
+  `} else {`
+    `return y;`
+  `}`
+`}`
+
+`// bad`
+`function cats() {`
+  `if (x) {`
+    `return x;`
+  `} else if (y) {`
+    `return y;`
+  `}`
+`}`
+
+`// bad`
+`function dogs() {`
+  `if (x) {`
+    `return x;`
+  `} else {`
+    `if (y) {`
+      `return y;`
+    `}`
+  `}`
+`}`
+
+`// good`
+`function foo() {`
+  `if (x) {`
+    `return x;`
+  `}`
+
+  `return y;`
+`}`
+
+`// good`
+`function cats() {`
+  `if (x) {`
+    `return x;`
+  `}`
+
+  `if (y) {`
+    `return y;`
+  `}`
+`}`
+
+`// good`
+`function dogs(x) {`
+  `if (x) {`
+    `if (z) {`
+      `return y;`
+    `}`
+  `} else {`
+    `return z;`
+  `}`
+`}`
+
+9、控制语句
+9.1如果您的控制语句(if, while 的)太长或超过最大行长度，那么每个（分组）条件可以放单独一行。逻辑运算符应该放在每行起始处。
+`// bad`
+`if ((foo === 123 || bar === 'abc') && doesItLookGoodWhenItBecomesThatLong() && isThisReallyHappening()) {`
+  `thing1();`
+`}`
+
+`// bad`
+`if (foo === 123 &&`
+  `bar === 'abc') {`
+  `thing1();`
+`}`
+
+`// bad`
+`if (foo === 123`
+  `&& bar === 'abc') {`
+  `thing1();`
+`}`
+
+`// bad`
+`if (`
+  `foo === 123 &&`
+  `bar === 'abc'`
+`) {`
+  `thing1();`
+`}`
+
+`// good`
+`if (`
+  `foo === 123`
+  `&& bar === 'abc'`
+`) {`
+  `thing1();`
+`}`
+
+`// good`
+`if (`
+  `(foo === 123 || bar === 'abc')`
+  `&& doesItLookGoodWhenItBecomesThatLong()`
+  `&& isThisReallyHappening()`
+`) {`
+  `thing1();`
+`}`
+
+`// good`
+`if (foo === 123 && bar === 'abc') {`
+  `thing1();`
+`}`
+
+10、注释
+10.1多行注释使用 /** ... */
+`// bad`
+`// ...`
+`// ...`
+`// ...`
+`function make(tag) {`
+  `// ...`
+  `return element;`
+`}`
+
+`// good`
+`/**`
+ `* ...`
+ `* ...`
+ `*/`
+`function make(tag) {`
+
+  `// ...`
+
+  `return element;`
+`}`
