@@ -241,82 +241,94 @@ let c = a;
 **7.2诸如 if 语句之类的条件语句使用 ToBoolean 抽象方法来强制求值它们的表达式，并始终遵循以下简单规则：**
 
 Objects 求值为 true
+
 Undefined 求值为 false
+
 Null 求值为 false
+
 Booleans 求值为 布尔值
+
 Numbers 如果是 +0、-0、或 NaN 求值为 false ， 否则为 true
+
 Strings 如果是空字符串 '' 求值为 false ， 否则为 true
 
 **7.3对于布尔值使用简写，但对于字符串和数字使用显式比较。**
-` // bad`
-`  if  (isValid ===  true)  {`
-`  // ...`
-`  }`
+```
+// bad
+if  (isValid ===  true)  {
+  // ...
+}
 
-`  // good`
-`  if  (isValid)  {`
-`  // ...`
-`  }`
+// good
+if  (isValid)  {
+  // ...
+}
 
-`  // bad`
-`  if  (name)  {`
-`  // ...`
-`  }`
+// bad
+if  (name)  {
+  // ...
+}
 
-`  // good`
-`  if  (name !==  '')  {`
-`  // ...`
-`  }`
+// good
+if  (name !==  '')  {
+  // ...
+}
+```
+**7.4 三元表达式不应该嵌套，写成单行表达式**
+```
+// bad
+const foo = maybe1 > maybe2
+?  "bar"
+: value1 > value2 ?  "baz"  :  null;
 
-7.4 三元表达式不应该嵌套，写成单行表达式
-`// bad`
- `const foo = maybe1 > maybe2`
- `?  "bar"`
- `: value1 > value2 ?  "baz"  :  null;`
-`//good`
-`const maybeNull = value1 > value2 ?  'baz'  :  null;`
-`const foo = maybe1 > maybe2 ?  'bar'  : maybeNull;`
+//good
+const maybeNull = value1 > value2 ?  'baz'  :  null;
+const foo = maybe1 > maybe2 ?  'bar'  : maybeNull;
+```
+**7.5避免不必要的三元表达式语句**
+```
+// bad
+const foo = a ? a : b;
+const bar = c ?  true  :  false;
+const baz = c ?  false  :  true;
 
-7.5避免不必要的三元表达式语句
-`// bad`
-`const foo = a ? a : b;`
-`const bar = c ?  true  :  false;`
-`const baz = c ?  false  :  true;`
+// good
+const foo = a || b;
+const bar =  !!c;
+const baz =  !c;
+```
+### 8、代码块
+**8.1使用大括号包裹所有的多行代码块**
+```
+// bad
+if  (test)
+return  false;
 
-`// good`
-`const foo = a || b;`
-`const bar =  !!c;`
-`const baz =  !c;`
+// good
+if  (test)  {
+ return  false;
+}
+```
+**8.2如果通过 if 和 else 使用多行代码块，把 else 放在 if 代码块闭合括号的同一行**
+```
+// bad
+if  (test)  {
+  thing1();
+  thing2();
+}
+else  {
+  thing3();
+}
 
-8、代码块
-8.1使用大括号包裹所有的多行代码块
-`// bad`
-`if  (test)`
-`return  false;`
-`// good`
-`if  (test)  {`
- `return  false;`
-`}`
-
-8.2如果通过 if 和 else 使用多行代码块，把 else 放在 if 代码块闭合括号的同一行
-`// bad`
-`if  (test)  {`
-`thing1();`
-`thing2();`
-`}`
-`else  {`
-`thing3();`
-`}`
-
-`// good`
-`if  (test)  {`
-`thing1();`
-`thing2();`
-`}  else  {`
-`thing3();`
-`}`
-
-8.3如果一个 if 块总是执行一个 return 语句，后面的 else 块是不必要的。在 else if 块中的 return，可以分成多个 if 块来 return
+// good
+if  (test)  {
+  thing1();
+  thing2();
+}  else  {
+  thing3();
+}
+```
+**8.3如果一个 if 块总是执行一个 return 语句，后面的 else 块是不必要的。在 else if 块中的 return，可以分成多个 if 块来 return**
 `// bad`
 `function foo() {`
   `if (x) {`
