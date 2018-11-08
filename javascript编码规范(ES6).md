@@ -173,7 +173,7 @@ function f4(a = 1) {
   // ...
 }
 ```
-**5.5当必须使用匿名函数（如在传递一个内联回调时），请使用箭头函数表示法。 **
+**5.5当必须使用匿名函数（如在传递一个内联回调时），请使用箭头函数表示法**
 ```
 // bad
 [1, 2, 3].map(function (x) {
@@ -329,243 +329,248 @@ if  (test)  {
 }
 ```
 **8.3如果一个 if 块总是执行一个 return 语句，后面的 else 块是不必要的。在 else if 块中的 return，可以分成多个 if 块来 return**
-`// bad`
-`function foo() {`
-  `if (x) {`
-    `return x;`
-  `} else {`
-    `return y;`
-  `}`
-`}`
+```
+// bad
+function foo() {
+  if (x) {
+    return x;
+  } else {
+    return y;
+  }
+}
 
-`// bad`
-`function cats() {`
-  `if (x) {`
-    `return x;`
-  `} else if (y) {`
-    `return y;`
-  `}`
-`}`
+// bad
+function cats() {
+  if (x) {
+    return x;
+  } else if (y) {
+    return y;
+  }
+}
 
-`// bad`
-`function dogs() {`
-  `if (x) {`
-    `return x;`
-  `} else {`
-    `if (y) {`
-      `return y;`
-    `}`
-  `}`
-`}`
+// bad
+function dogs() {
+  if (x) {
+    return x;
+  } else {
+    if (y) {
+      return y;
+    }
+  }
+}
 
-`// good`
-`function foo() {`
-  `if (x) {`
-    `return x;`
-  `}`
+// good
+function foo() {
+  if (x) {
+    return x;
+  }
 
-  `return y;`
-`}`
+  return y;
+}
 
-`// good`
-`function cats() {`
-  `if (x) {`
-    `return x;`
-  `}`
+// good
+function cats() {
+  if (x) {
+    return x;
+  }
 
-  `if (y) {`
-    `return y;`
-  `}`
-`}`
+  if (y) {
+    return y;
+  }
+}
 
-`// good`
-`function dogs(x) {`
-  `if (x) {`
-    `if (z) {`
-      `return y;`
-    `}`
-  `} else {`
-    `return z;`
-  `}`
-`}`
+// good
+function dogs(x) {
+  if (x) {
+    if (z) {
+      return y;
+    }
+  } else {
+    return z;
+  }
+}
+```
+### 9、控制语句
+**9.1如果您的控制语句(if, while 的)太长或超过最大行长度，那么每个（分组）条件可以放单独一行。逻辑运算符应该放在每行起始处。**
+```
+// bad
+if ((foo === 123 || bar === 'abc') && doesItLookGoodWhenItBecomesThatLong() && isThisReallyHappening()) {
+  thing1();
+}
 
-9、控制语句
-9.1如果您的控制语句(if, while 的)太长或超过最大行长度，那么每个（分组）条件可以放单独一行。逻辑运算符应该放在每行起始处。
-`// bad`
-`if ((foo === 123 || bar === 'abc') && doesItLookGoodWhenItBecomesThatLong() && isThisReallyHappening()) {`
-  `thing1();`
-`}`
+// bad
+if (foo === 123 &&
+  bar === 'abc') {
+  thing1();
+}
 
-`// bad`
-`if (foo === 123 &&`
-  `bar === 'abc') {`
-  `thing1();`
-`}`
+// bad
+if (foo === 123
+  && bar === 'abc') {
+  thing1();
+}
 
-`// bad`
-`if (foo === 123`
-  `&& bar === 'abc') {`
-  `thing1();`
-`}`
+// bad
+if (
+  foo === 123 &&
+  bar === 'abc'
+) {
+  thing1();
+}
 
-`// bad`
-`if (`
-  `foo === 123 &&`
-  `bar === 'abc'`
-`) {`
-  `thing1();`
-`}`
+// good
+if (
+  foo === 123
+  && bar === 'abc'
+) {
+  thing1();
+}
 
-`// good`
-`if (`
-  `foo === 123`
-  `&& bar === 'abc'`
-`) {`
-  `thing1();`
-`}`
+// good
+if (
+  (foo === 123 || bar === 'abc')
+  && doesItLookGoodWhenItBecomesThatLong()
+  && isThisReallyHappening()
+) {
+  thing1();
+}
 
-`// good`
-`if (`
-  `(foo === 123 || bar === 'abc')`
-  `&& doesItLookGoodWhenItBecomesThatLong()`
-  `&& isThisReallyHappening()`
-`) {`
-  `thing1();`
-`}`
+// good
+if (foo === 123 && bar === 'abc') {
+  thing1();
+}
+```
+### 10、注释
+**10.1多行注释使用 /**** ... */ 
+```
+// bad
+// ...
+// ...
+// ...
+function make(tag) {
+  // ...
+  return element;
+}
 
-`// good`
-`if (foo === 123 && bar === 'abc') {`
-  `thing1();`
-`}`
+// good
+/**
+ * ...
+ * ...
+ */
+function make(tag) {
+  // ...
+  return element;
+}
+```
+**10.2单行注释使用 // 。将单行注释放在续注释的语句上方。在注释之前放置一个空行，除非它位于代码块的第一行。**
+```
+// bad
+const active = true;  // is current tab
 
-10、注释
-10.1多行注释使用 /** ... */
-`// bad`
-`// ...`
-`// ...`
-`// ...`
-`function make(tag) {`
-  `// ...`
-  `return element;`
-`}`
+// good
+// is current tab
+const active = true;
 
-`// good`
-`/**`
- `* ...`
- `* ...`
- `*/`
-`function make(tag) {`
+// bad
+function getType() {
+  console.log('fetching type...');
+  // set the default type to 'no type'
+  const type = this.type || 'no type';
 
-  `// ...`
+  return type;
+}
 
-  `return element;`
-`}`
+// good
+function getType() {
+  console.log('fetching type...');
 
-10.2单行注释使用 // 。将单行注释放在续注释的语句上方。在注释之前放置一个空行，除非它位于代码块的第一行。
-`// bad`
-`const active = true;  // is current tab`
+  // set the default type to 'no type'
+  const type = this.type || 'no type';
 
-`// good`
-`// is current tab`
-`const active = true;`
+  return type;
+}
+```
+### 11、空格
+**11.1在大括号前放置 1 个空格**
+```
+// bad
+function test(){
+  console.log('test');
+}
 
-`// bad`
-`function getType() {`
-  `console.log('fetching type...');`
-  `// set the default type to 'no type'`
-  `const type = this.type || 'no type';`
+// good
+function test() {
+  console.log('test');
+}
+```
+**11.2在控制语句（if、while 等）的小括号前放一个空格。在函数调用及声明中，不在函数的参数列表前加空格**
+```
+// bad
+if(isJedi) {
+  fight ();
+}
 
-  `return type;`
-`}`
+// good
+if (isJedi) {
+  fight();
+}
 
-`// good`
-`function getType() {`
-  `console.log('fetching type...');`
+// bad
+function fight () {
+  console.log ('Swooosh!');
+}
 
-  `// set the default type to 'no type'`
-  `const type = this.type || 'no type';`
+// good
+function fight() {
+  console.log('Swooosh!');
+}
+```
+**11.3使用空格把运算符隔开**
+```
+// bad
+const x=y+5;
 
-  `return type;`
-`}`
+// good
+const x = y + 5;
+```
+**11.4不要用空行来填充代码块**
+```
+// bad
+function bar() {
 
-11、空格
-11.1在大括号前放置 1 个空格
-`// bad`
-`function test(){`
-  `console.log('test');`
-`}`
+  console.log(foo);
 
-`// good`
-`function test() {`
-  `console.log('test');`
-`}`
+}
 
-11.2在控制语句（if、while 等）的小括号前放一个空格。在函数调用及声明中，不在函数的参数列表前加空格
+// bad
+if (baz) {
 
-`// bad`
-`if(isJedi) {`
-  `fight ();`
-`}`
+  console.log(qux);
+} else {
+  console.log(foo);
 
-`// good`
-`if (isJedi) {`
-  `fight();`
-`}`
+}
 
-`// bad`
-`function fight () {`
-  `console.log ('Swooosh!');`
-`}`
+// bad
+class Foo {
 
-`// good`
-`function fight() {`
-  `console.log('Swooosh!');`
-`}`
+  constructor(bar) {
+    this.bar = bar;
+  }
+}
 
-11.3使用空格把运算符隔开
-`// bad`
-`const x=y+5;`
+// good
+function bar() {
+  console.log(foo);
+}
 
-`// good`
-`const x = y + 5;`
-
-11.4不要用空行来填充代码块
-`// bad`
-`function bar() {`
-
-  `console.log(foo);`
-
-`}`
-
-`// bad`
-`if (baz) {`
-
-  `console.log(qux);`
-`} else {`
-  `console.log(foo);`
-
-`}`
-
-`// bad`
-`class Foo {`
-
-  `constructor(bar) {`
-    `this.bar = bar;`
-  `}`
-`}`
-
-`// good`
-`function bar() {`
-  `console.log(foo);`
-`}`
-
-`// good`
-`if (baz) {`
-  `console.log(qux);`
-`} else {`
-  `console.log(foo);`
-`}`
-
+// good
+if (baz) {
+  console.log(qux);
+} else {
+  console.log(foo);
+}
+```
 11.5不要在圆括号内加空格
 `// bad`
 `function bar( foo ) {`
